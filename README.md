@@ -4,7 +4,7 @@ A seekbar component for [foobar2000](https://www.foobar2000.org) that shows the 
 can click — a spectrogram, waveform, live spectrum or loudness map — with standards-compliant measurements on
 top.
 
-Default UI and Columns UI · 64 and 32 bit · no external tools (no ffmpeg), no scripting · free
+Windows and macOS · Default UI and Columns UI · 64 and 32 bit · no external tools (no ffmpeg), no scripting · free
 
 **[Download the latest version](../../releases/latest)** · [Changelog](CHANGELOG.md) · [foobar2000 component page](https://www.foobar2000.org/components/view/foo_audiolens)
 
@@ -13,8 +13,8 @@ Default UI and Columns UI · 64 and 32 bit · no external tools (no ffmpeg), no 
 
 ## Requirements
 
-- foobar2000 2.0 or newer, 64-bit or 32-bit
-- Windows 10 or 11
+- foobar2000 2.0 or newer, 64-bit or 32-bit, on Windows 10 or 11
+- or foobar2000 for Mac 2.x on macOS 12 or newer (Apple silicon and Intel)
 
 ## Installation
 
@@ -25,6 +25,14 @@ Default UI and Columns UI · 64 and 32 bit · no external tools (no ffmpeg), no 
      Visualisation → Audio Lens Seekbar*.
    - **Columns UI:** *Preferences → Columns UI → Layout*, add *Audio Lens Seekbar* (category
      *Visualisations*); it can also be used as a toolbar.
+
+**macOS:** the same file contains the Mac version (since 1.4.0). In foobar2000 for Mac, go to *Preferences →
+Components*, click *+*, choose the file and restart foobar2000. Then *View → Layout → Edit Layout* and add a line
+`audiolens` where the panel should go; `audiolens id=<name>` gives a panel settings of its own (panels with the same
+id share them). Settings: right-click → *Configure this panel…* or *Preferences → Display → Audio Lens Seekbar*.
+
+![Audio Lens Seekbar in foobar2000 for Mac](screenshots/15-macos.png)\
+*foobar2000 for Mac: spectrogram with the peak, true peak and PSR curves.*
 
 ## Lenses
 
@@ -42,6 +50,22 @@ position, loudness heatmap.*
 ![Stereo spectrogram and spectrum bars](screenshots/13-new-modes.png)\
 *Stereo spectrogram (left channel above, right below), stereo spectrum bars with LED segments, octave bands and
 256 bars, both A-weighted.*
+
+## Streams: live view and timeshift
+
+Internet radio, tracks of unknown length and excluded file types show the last 30 s to 10 min in every lens,
+scrolling as you listen (*Right-click → Display → Live window (streams)*): title changes as dotted lines, a time axis
+relative to now or as clock time, the values in the corner since the stream started. Optionally an oscilloscope mode
+and a curtain (no joke) over the part that is still empty.
+
+![Live view of an internet radio stream](screenshots/14-stream.png)\
+*An internet radio stream shortly after the start: stereo spectrogram of the last 30 seconds, the station and the
+current title at the top left, the curtain still covering the part that is yet to come.*
+
+With **timeshift**, Audio Lens keeps the stream in memory. Pause it and continue later, or click into the live view
+to hear a passage again. *End* or a click at the right edge returns to live. Start a stream with *Playlist →
+Audio Lens → Play with timeshift*, or turn it on for all radio streams under *Preferences → Audio Lens Seekbar →
+Analysis*.
 
 ## Measurements
 
@@ -112,12 +136,15 @@ spectrum difference to the reference at equal loudness (bottom).*
 - Position marker to your taste: width down to a crisp 1 px line, color, outline, optional glow — or hidden.
 - Playback highlight: the played or the upcoming part of the lens darker, curves fading away from the marker.
 - Transparent background: the panel can show your layout's or skin's background, with adjustable lens opacity.
-- Fullscreen across one or more monitors.
-- Export the view or an analysis sheet as PNG or to the clipboard.
+- Control bar at the top edge of the panel (appears when the mouse gets there): lens, theme and preset at one click,
+  a die for a random preset, menus for everything else.
+- Fullscreen across one or more monitors, optionally as an analysis sheet with cover, measurements and a running
+  marker; the mouse buttons Back / Forward switch tracks there.
+- Export the view or an analysis sheet as PNG or to the clipboard, also for spectrum bars.
 - Playlist context menu *Audio Lens → Analyze (add to cache) / Remove from cache*; optionally analyzes the next
   track during playback. Results are kept in a memory and a compressed disk cache; panels showing the same
   track share one analysis. File types that are slow to decode (e.g. DST, video) can be excluded,
-  also by double extension (e.g. `*.dst.iso`). Tag editors and ReplayGain scanners can write to a file while it is
+  also by double extension (e.g. `*.dst.iso`) or codec (`codec:dst`); they fill their picture while they play. Tag editors and ReplayGain scanners can write to a file while it is
   being analyzed; *Right-click → Pause analysis* holds all analyses.
 
 ![Retro themes](screenshots/09-themes.png)\
@@ -127,12 +154,14 @@ spectrum difference to the reference at equal loudness (bottom).*
 
 | Action | Effect |
 |---|---|
-| Click / drag | Seek (when stopped: start playback there) |
+| Click / drag | Seek (when stopped: start playback there; streams with timeshift: listen from there) |
 | Mouse wheel, Left / Right | Seek −/+ 5 s (step and direction: *Display → Mouse wheel and arrow keys*; arrow keys after a click on the panel) |
 | Ctrl + wheel | Zoom at the mouse position |
 | Shift + wheel, horizontal wheel, Ctrl + drag | Pan |
 | Home | Reset zoom |
 | Middle click | Fullscreen on/off (Esc or F11 to leave); can be set to play / pause or nothing |
+| Mouse at the top edge | Control bar |
+| Back / Forward mouse buttons | In fullscreen: previous / next track |
 | Right click | Menu: lens, metrics, appearance, display, zoom, presets, configure, export, fullscreen |
 | Own keys | *View → Audio Lens: Next / Previous preset* (assign under *Preferences → Keyboard Shortcuts*) |
 

@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.4.0
+
+- **macOS:** Audio Lens Seekbar is now also available for the Mac version of foobar2000 (macOS 12 or newer, Apple silicon and Intel) with the same features: all lenses, metrics, preferences, Compare, export, fullscreen, live view and timeshift. In the layout editor, add a line `audiolens` at the position where it fits for your layout.
+- **Live view for streams:** internet radio, tracks of unknown length and excluded file types can now show the last 30 s
+  to 10 min in every lens, scrolling as you listen. Title changes appear as dotted lines, the time axis counts back
+  from now or shows the clock time, and values in the corner cover everything since the stream started.
+  Optional: oscilloscope mode (the picture wraps around) and a curtain over the part that is still empty.
+  *Right-click → Display → Live window (streams)*
+- **Timeshift for internet radio:** pause a stream and continue where you left off, or click into the live view to
+  hear a passage again. *End* or a click at the right edge returns to live. *Playlist → Audio Lens → Play with
+  timeshift*, or for all radio streams: *Preferences → Audio Lens Seekbar → Analysis*.
+- **Excluded file types** (e.g. DST) fill their picture while they play.
+- **Control bar:** move the mouse to the top edge of the panel. It holds lens, theme and preset with previous / random
+  / next, a die for a randomly generated preset, and menus for metrics, display, zoom, export, fullscreen and
+  settings. *Display → Show control bar at the top edge*
+- **Fullscreen as analysis sheet:** cover, title and file info, the lens, a waveform and the measurements, like an
+  exported sheet but with a running marker. *Right-click → Fullscreen as analysis sheet*
+- **Mouse buttons Back / Forward** in fullscreen: previous / next track.
+- **Export image for spectrum bars:** the bars at the marker with frequency and level axes, the waveform of the
+  whole track and the measurements.
+- **Analysis by codec:** the list of excluded file types also takes codecs, e.g. `codec:dst` for DST-compressed
+  SACD images next to uncompressed DSD with the same extension. *Preferences → Audio Lens Seekbar → Analysis*
+- **Compare:** the lanes are labeled with the title instead of the folder; equal labels get a distinguishing
+  addition (folder, file name).
+- Labels at the marker, guide line labels and title changes no longer overlap.
+
 ## 1.3.4
 
 - **Tags can be written during analysis:** Tag editors, ReplayGain and true peak scanners no longer fail on a file that is currently being analyzed. The analysis steps aside and continues where it left off.
