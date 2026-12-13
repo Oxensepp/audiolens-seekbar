@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.1
+
+- **Fullscreen crash fixed:** A middle click while a menu was open in fullscreen could crash foobar2000.
+- **Mouse wheel back to the previous track:** In fullscreen, turning the wheel back within the first 2 s of a track goes to the previous track.
+- **Clearer cache settings:** Memory cache and disk cache each have their own row with size, *Clear* and current usage. Before, a selector made it look as if you had to choose one of them. *Preferences → Audio Lens Seekbar → Analysis*
+- **Timeshift with External Tags:** Radio streams wrapped with *Wrap for External Tags* (e.g. for station logos) now also play with timeshift, and their tags stay.
+- **Play with timeshift** is now always in the playlist menu for radio streams, also when timeshift is on for all streams.
+
 ## 1.4.0
 
 - **macOS:** Audio Lens Seekbar is now also available for the Mac version of foobar2000 (macOS 12 or newer, Apple silicon and Intel) with the same features: all lenses, metrics, preferences, Compare, export, fullscreen, live view and timeshift. In the layout editor, add a line `audiolens` at the position where it fits for your layout.
